@@ -35,6 +35,13 @@
 			"bundled": false
 		},
 		{
+			"type": "plugin",
+			"id": "Text",
+			"name": "Text",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
 			"type": "behavior",
 			"id": "DragnDrop",
 			"name": "Drag & Drop",
@@ -85,7 +92,8 @@
 			"OrdersPlaceholder",
 			"HUD",
 			"LevelConfig",
-			"Browser"
+			"Browser",
+			"OrderQueue"
 		],
 		"subfolders": [
 			{
@@ -99,6 +107,17 @@
 				],
 				"subfolders": [],
 				"name": "Part's graphics"
+			},
+			{
+				"items": [
+					"OrderPlaceholder",
+					"Order",
+					"TeddyBearIcon",
+					"OrderProgressText",
+					"CustomerGraphic"
+				],
+				"subfolders": [],
+				"name": "Orders"
 			}
 		]
 	},
@@ -123,7 +142,8 @@
 	},
 	"eventSheets": {
 		"items": [
-			"Event sheet 1"
+			"Common",
+			"Orders"
 		],
 		"subfolders": []
 	},
@@ -333,6 +353,6 @@
 		"scriptsType": "module"
 	},
 	"viewportWidth": 2048,
-	"viewportHeight": 2732,
+	"viewportHeight": 3641,
 	"firstLayout": null
 }

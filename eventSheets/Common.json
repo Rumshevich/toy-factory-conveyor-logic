@@ -1,6 +1,10 @@
 {
-	"name": "Event sheet 1",
+	"name": "Common",
 	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Orders"
+		},
 		{
 			"eventType": "variable",
 			"name": "LevelConfigLoaded",
@@ -80,6 +84,26 @@
 			"isStatic": false,
 			"isConstant": true,
 			"sid": 858429601345761
+		},
+		{
+			"eventType": "variable",
+			"name": "MatchedOrderPositionPath",
+			"type": "string",
+			"initialValue": "\"\"",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 605440858543950
+		},
+		{
+			"eventType": "variable",
+			"name": "DropSlotId",
+			"type": "number",
+			"initialValue": "1",
+			"comment": "The ID of the order slot containing the toy’s center at the moment of drop, or -1 if the center is outside all order slots.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 901469230387544
 		},
 		{
 			"eventType": "group",
@@ -2012,6 +2036,42 @@
 								}
 							],
 							"sid": 682770488604528
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Detail",
+									"sid": 460386115549083,
+									"parameters": {
+										"instance-variable": "AssemblyState",
+										"comparison": 0,
+										"value": "\"complete\""
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "DetailGraphics",
+									"sid": 832176746788020,
+									"parameters": {
+										"instance-variable": "ParentDetailId",
+										"comparison": 0,
+										"value": "Detail.UID"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-to-layer",
+									"objectClass": "DetailGraphics",
+									"sid": 223699569856281,
+									"parameters": {
+										"layer": "\"DraggedToy\""
+									}
+								}
+							],
+							"sid": 833530374445842
 						}
 					]
 				},
@@ -2701,6 +2761,7 @@
 					"sid": 983805726977987
 				},
 				{
+					"bookmark": true,
 					"eventType": "block",
 					"conditions": [
 						{
@@ -2763,6 +2824,24 @@
 							"parameters": {
 								"variable": "DraggedY",
 								"value": "Detail.Y"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 663979379119709,
+							"parameters": {
+								"variable": "DropSlotId",
+								"value": "-1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 512707999739526,
+							"parameters": {
+								"variable": "MatchedOrderPositionPath",
+								"value": "\"\""
 							}
 						},
 						{
@@ -2831,6 +2910,42 @@
 					],
 					"sid": 235016029036104,
 					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-overlapping-point",
+									"objectClass": "System",
+									"sid": 967126754564213,
+									"parameters": {
+										"object": "OrderPlaceholder",
+										"x": "DraggedX",
+										"y": "DraggedY"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 197779514463910,
+									"parameters": {
+										"variable": "DropSlotId",
+										"value": "OrderPlaceholder.SlotId"
+									}
+								},
+								{
+									"id": "log",
+									"objectClass": "Browser",
+									"sid": 510110814298526,
+									"parameters": {
+										"type": "log",
+										"message": "\"Drop slot: \" & DropSlotId"
+									}
+								}
+							],
+							"sid": 563127482927115
+						},
 						{
 							"eventType": "block",
 							"conditions": [
@@ -3158,6 +3273,16 @@
 												"instance-variable": "AssemblyState",
 												"comparison": 1,
 												"value": "\"complete\""
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 367052182508177,
+											"parameters": {
+												"first-value": "DropSlotId",
+												"comparison": 0,
+												"second-value": "-1"
 											}
 										}
 									],
@@ -3641,6 +3766,286 @@
 									]
 								}
 							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 918571232031766,
+									"parameters": {
+										"first-value": "DropSlotId",
+										"comparison": 5,
+										"second-value": "0"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "Detail",
+									"sid": 617685839833961,
+									"parameters": {
+										"instance-variable": "AssemblyState",
+										"comparison": 0,
+										"value": "\"complete\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 800032888383872,
+									"parameters": {
+										"variable": "MatchedOrderPositionPath",
+										"value": "Functions.FindOrderPosition(DropSlotId, DraggedToyType, DraggedColor)"
+									}
+								},
+								{
+									"id": "log",
+									"objectClass": "Browser",
+									"sid": 982994350875104,
+									"parameters": {
+										"type": "log",
+										"message": "\"Matched position: [\" & MatchedOrderPositionPath & \"]\""
+									}
+								}
+							],
+							"sid": 952483331882939
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "DetailGraphics",
+									"sid": 465636394014145,
+									"parameters": {
+										"instance-variable": "ParentDetailId",
+										"comparison": 0,
+										"value": "Detail.UID"
+									}
+								},
+								{
+									"id": "is-on-layer",
+									"objectClass": "DetailGraphics",
+									"sid": 204413809103532,
+									"parameters": {
+										"layer": "\"DraggedToy\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-to-layer",
+									"objectClass": "DetailGraphics",
+									"sid": 994571907516606,
+									"parameters": {
+										"layer": "\"Graphics\""
+									}
+								}
+							],
+							"sid": 165527534348934
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 294373361234152,
+									"parameters": {
+										"variable": "MatchedOrderPositionPath",
+										"comparison": 1,
+										"value": "\"\""
+									}
+								},
+								{
+									"id": "pick-by-unique-id",
+									"objectClass": "Cell",
+									"sid": 213910289562012,
+									"parameters": {
+										"unique-id": "Detail.PreviousCellId"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to",
+									"objectClass": "OrderQueue",
+									"sid": 217535347384582,
+									"parameters": {
+										"path": "MatchedOrderPositionPath & \".delivered\"",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Cell",
+									"sid": 329268813651537,
+									"parameters": {
+										"instance-variable": "State",
+										"value": "\"empty\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "Cell",
+									"sid": 358859696564741,
+									"parameters": {
+										"animation": "\"Empty\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Detail",
+									"sid": 729127149593359
+								},
+								{
+									"id": "log",
+									"objectClass": "Browser",
+									"sid": 502120648059527,
+									"parameters": {
+										"type": "log",
+										"message": "\"Delivered: \" & OrderQueue.Get(MatchedOrderPositionPath & \".delivered\")"
+									}
+								}
+							],
+							"sid": 416800397347204,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "TeddyBearIcon",
+											"sid": 363678350115470,
+											"parameters": {
+												"instance-variable": "PositionPath",
+												"comparison": 0,
+												"value": "MatchedOrderPositionPath"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-instvar-value",
+											"objectClass": "TeddyBearIcon",
+											"sid": 362323585456612,
+											"parameters": {
+												"instance-variable": "Delivered",
+												"value": "OrderQueue.Get(MatchedOrderPositionPath & \".delivered\")"
+											}
+										}
+									],
+									"sid": 425929597756299,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "pick-by-unique-id",
+													"objectClass": "OrderProgressText",
+													"sid": 791766260540434,
+													"parameters": {
+														"unique-id": "TeddyBearIcon.ProgressTextUid"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-text",
+													"objectClass": "OrderProgressText",
+													"sid": 777308651699308,
+													"parameters": {
+														"text": "TeddyBearIcon.Delivered & \"/\" & TeddyBearIcon.Required"
+													}
+												}
+											],
+											"sid": 945057967887851
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "TeddyBearIcon",
+													"sid": 858824335327469,
+													"parameters": {
+														"instance-variable": "Delivered",
+														"comparison": 5,
+														"value": "TeddyBearIcon.Required"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "set-opacity",
+													"objectClass": "TeddyBearIcon",
+													"sid": 162059873542985,
+													"parameters": {
+														"opacity": "40"
+													}
+												}
+											],
+											"sid": 924713019423434
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "CustomerGraphic",
+											"sid": 427948652795549,
+											"parameters": {
+												"instance-variable": "SlotId",
+												"comparison": 0,
+												"value": "DropSlotId"
+											}
+										},
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Order",
+											"sid": 189135260819747,
+											"parameters": {
+												"instance-variable": "CustomerUid",
+												"comparison": 0,
+												"value": "CustomerGraphic.UID"
+											}
+										},
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 752546799700844,
+											"parameters": {
+												"first-value": "Functions.IsOrderComplete(Order.QueueIndex)",
+												"comparison": 0,
+												"second-value": "1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-value",
+											"objectClass": "OrderQueue",
+											"sid": 417261386838350,
+											"parameters": {
+												"path": "\"orders.\" & Order.QueueIndex & \".status\"",
+												"value": "\"completed\""
+											}
+										},
+										{
+											"id": "destroy",
+											"objectClass": "CustomerGraphic",
+											"sid": 580270994875207
+										}
+									],
+									"sid": 898689778567295
+								}
+							]
 						}
 					]
 				},
@@ -3661,6 +4066,16 @@
 								"variable": "IsAssemblyAllowed"
 							},
 							"isInverted": true
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 301341302852951,
+							"parameters": {
+								"variable": "MatchedOrderPositionPath",
+								"comparison": 0,
+								"value": "\"\""
+							}
 						}
 					],
 					"actions": [
@@ -3708,6 +4123,16 @@
 										"y": "Detail.Y",
 										"z": "0",
 										"pick-all-tied": false
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 785996976302489,
+									"parameters": {
+										"variable": "DropSlotId",
+										"comparison": 0,
+										"value": "-1"
 									}
 								}
 							],
@@ -4055,7 +4480,7 @@
 			"disabled": false,
 			"title": "DEBUG — COMPLETED TOYS",
 			"description": "",
-			"isActiveOnStart": true,
+			"isActiveOnStart": false,
 			"children": [
 				{
 					"eventType": "block",

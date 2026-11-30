@@ -1,0 +1,225 @@
+{
+	"name": "CustomerGraphic",
+	"plugin-id": "Sprite",
+	"sid": 361249534509573,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "SlotId",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 547557536400766
+		},
+		{
+			"name": "QueueIndex",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 556221532309448
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 224,
+						"height": 400,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7828131,
+						"collisionPoly": {
+							"points": [
+								0.4105263157894737,
+								0,
+								0.5789473684210527,
+								0,
+								0.8,
+								0.05325443786982249,
+								0.9157894736842105,
+								0.1242603550295858,
+								0.9894736842105263,
+								0.23076923076923078,
+								0.9368421052631579,
+								1,
+								0.06315789473684211,
+								0.9881656804733728,
+								0.010526315789473684,
+								0.20118343195266272,
+								0.05263157894736842,
+								0.14201183431952663,
+								0.09473684210526316,
+								0.10650887573964497,
+								0.18947368421052632,
+								0.05325443786982249,
+								0.3263157894736842,
+								0.011834319526627219
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "OrderPlaceholder",
+								"x": 0.5,
+								"y": 0.5
+							},
+							{
+								"name": "Order",
+								"x": 0.5285714285714286,
+								"y": 0.884
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 360564474343092,
+				"name": "Customer_1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 224,
+						"height": 400,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9062987,
+						"collisionPoly": {
+							"points": [
+								0.4105263157894737,
+								0,
+								0.5789473684210527,
+								0,
+								0.8,
+								0.05325443786982249,
+								0.9157894736842105,
+								0.1242603550295858,
+								0.9894736842105263,
+								0.23076923076923078,
+								0.9368421052631579,
+								1,
+								0.06315789473684211,
+								0.9881656804733728,
+								0.010526315789473684,
+								0.20118343195266272,
+								0.05263157894736842,
+								0.14201183431952663,
+								0.09473684210526316,
+								0.10650887573964497,
+								0.18947368421052632,
+								0.05325443786982249,
+								0.3263157894736842,
+								0.011834319526627219
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "OrderPlaceholder",
+								"x": 0.5,
+								"y": 0.5
+							},
+							{
+								"name": "Order",
+								"x": 0.5285714285714286,
+								"y": 0.884
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 135804851670210,
+				"name": "Customer_2",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 224,
+						"height": 400,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3400283,
+						"collisionPoly": {
+							"points": [
+								0.4105263157894737,
+								0,
+								0.5789473684210527,
+								0,
+								0.8,
+								0.05325443786982249,
+								0.9157894736842105,
+								0.1242603550295858,
+								0.9894736842105263,
+								0.23076923076923078,
+								0.9368421052631579,
+								1,
+								0.06315789473684211,
+								0.9881656804733728,
+								0.010526315789473684,
+								0.20118343195266272,
+								0.05263157894736842,
+								0.14201183431952663,
+								0.09473684210526316,
+								0.10650887573964497,
+								0.18947368421052632,
+								0.05325443786982249,
+								0.3263157894736842,
+								0.011834319526627219
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "OrderPlaceholder",
+								"x": 0.5,
+								"y": 0.5
+							},
+							{
+								"name": "Order",
+								"x": 0.5285714285714286,
+								"y": 0.884
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 931441639107303,
+				"name": "Customer_3",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
