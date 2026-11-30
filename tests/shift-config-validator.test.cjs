@@ -19,7 +19,7 @@ for (const [groupName, tag, filename, jsonObject] of [
   ["INIT", "assembly-recipes", "assembly-recipes.json", "JSON"]
 ]) {
   test(`startup requests ${filename} and routes its response to ${jsonObject}`, () => {
-    const sheet = JSON.parse(read("eventSheets/Event sheet 1.json"));
+    const sheet = JSON.parse(read("eventSheets/Common.json"));
     const group = sheet.events.find(event => event.title === groupName);
     const startup = group.children.filter(event => event.conditions?.some(c => c.id === "on-start-of-layout"));
     const requests = startup.flatMap(event => event.actions || []).filter(action =>
@@ -206,7 +206,7 @@ test("readiness remains zero while awaiting schema; overlapping older request ca
 });
 
 test("project script action loads the browser bundle and handles a missing vendor file", async () => {
-  const sheet = JSON.parse(read("eventSheets/Event sheet 1.json"));
+  const sheet = JSON.parse(read("eventSheets/Common.json"));
   const group = sheet.events.find(event => event.title === "SHIFT CONFIG");
   const fn = group.children.find(event => event.functionName === "LoadShiftConfig");
   const script = fn.actions[0].script.join("\n");

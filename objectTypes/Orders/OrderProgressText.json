@@ -1,0 +1,10 @@
+{
+	"name": "OrderProgressText",
+	"plugin-id": "Text",
+	"sid": 477686702813342,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

@@ -1,0 +1,168 @@
+{
+	"name": "TeddyBearIcon",
+	"plugin-id": "Sprite",
+	"sid": 648460222805616,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Required",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 155290864120240
+		},
+		{
+			"name": "Delivered",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 799534501726895
+		},
+		{
+			"name": "ProgressTextUid",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 650510963655279
+		},
+		{
+			"name": "PositionPath",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 286561475794697
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 70,
+						"height": 77,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9502601,
+						"collisionPoly": {
+							"points": [
+								0.16666666666666666,
+								0,
+								0.8,
+								0,
+								0.8333333333333334,
+								0.030303030303030304,
+								1,
+								0.5454545454545454,
+								1,
+								0.6666666666666666,
+								0.9666666666666667,
+								0.8787878787878788,
+								0.9,
+								0.9393939393939394,
+								0.5666666666666667,
+								1,
+								0.16666666666666666,
+								1,
+								0.1,
+								0.9393939393939394,
+								0,
+								0.6666666666666666,
+								0,
+								0.5454545454545454,
+								0.13333333333333333,
+								0.030303030303030304
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Progress",
+								"x": 0.9,
+								"y": 0.7662337662337663
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 387942161207834,
+				"name": "Blue",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 70,
+						"height": 77,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3050929,
+						"collisionPoly": {
+							"points": [
+								0.16666666666666666,
+								0,
+								0.8,
+								0,
+								0.8333333333333334,
+								0.030303030303030304,
+								1,
+								0.5454545454545454,
+								1,
+								0.6666666666666666,
+								0.9666666666666667,
+								0.8787878787878788,
+								0.9,
+								0.9393939393939394,
+								0.5666666666666667,
+								1,
+								0.16666666666666666,
+								1,
+								0.1,
+								0.9393939393939394,
+								0,
+								0.6666666666666666,
+								0,
+								0.5454545454545454,
+								0.13333333333333333,
+								0.030303030303030304
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "Progress",
+								"x": 0.9,
+								"y": 0.7662337662337663
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 781629999454926,
+				"name": "Yellow",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,146 @@
+{
+	"name": "Order",
+	"plugin-id": "Sprite",
+	"sid": 463396931506443,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "QueueIndex",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 618416952942686
+		},
+		{
+			"name": "CustomerUid",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 334807379612866
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 103,
+						"originX": 0.46206896551724136,
+						"originY": 0.4666666666666667,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3953230,
+						"collisionPoly": {
+							"points": [
+								0.006896551724137931,
+								0.016666666666666666,
+								0.9517241379310345,
+								0.016666666666666666,
+								0.9793103448275862,
+								0.08333333333333333,
+								0.9655172413793104,
+								0.95,
+								0.034482758620689655,
+								0.95,
+								0.006896551724137931,
+								0.8833333333333333
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "IconCenter",
+								"x": 0.4482758620689655,
+								"y": 0.45
+							},
+							{
+								"name": "IconLeft",
+								"x": 0.16551724137931034,
+								"y": 0.48333333333333334
+							},
+							{
+								"name": "IconRight",
+								"x": 0.7241379310344828,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 202015365220679,
+				"name": "new",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 103,
+						"originX": 0.46206896551724136,
+						"originY": 0.4666666666666667,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5630152,
+						"collisionPoly": {
+							"points": [
+								0.006896551724137931,
+								0.016666666666666666,
+								0.9517241379310345,
+								0.016666666666666666,
+								0.9793103448275862,
+								0.08333333333333333,
+								0.9655172413793104,
+								0.95,
+								0.034482758620689655,
+								0.95,
+								0.006896551724137931,
+								0.8833333333333333
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "IconCenter",
+								"x": 0.4482758620689655,
+								"y": 0.45
+							},
+							{
+								"name": "IconLeft",
+								"x": 0.16551724137931034,
+								"y": 0.48333333333333334
+							},
+							{
+								"name": "IconRight",
+								"x": 0.7241379310344828,
+								"y": 0.5
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 826525275233806,
+				"name": "done",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}
