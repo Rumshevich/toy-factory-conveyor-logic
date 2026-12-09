@@ -19,7 +19,7 @@
 				"frames": [
 					{
 						"width": 280,
-						"height": 280,
+						"height": 266,
 						"originX": 0.5,
 						"originY": 0.5,
 						"originalSource": "",
@@ -65,8 +65,8 @@
 						"imagePoints": [
 							{
 								"name": "to_body",
-								"x": 0.065625,
-								"y": 0.55625
+								"x": 0.2127659574468085,
+								"y": 0.27157738095238093
 							}
 						],
 						"duration": 1,
