@@ -4038,9 +4038,22 @@
 											}
 										},
 										{
+											"id": "set-instvar-value",
+											"objectClass": "CustomerGraphic",
+											"sid": 908173191166425,
+											"parameters": {
+												"instance-variable": "SlotId",
+												"value": "-1"
+											}
+										},
+										{
 											"id": "destroy",
 											"objectClass": "CustomerGraphic",
 											"sid": 580270994875207
+										},
+										{
+											"callFunction": "RefreshCustomerQueue",
+											"sid": 980023156517829
 										}
 									],
 									"sid": 898689778567295

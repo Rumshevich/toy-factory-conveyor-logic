@@ -29,171 +29,136 @@
 						{
 							"id": "for-each-ordered",
 							"objectClass": "System",
-							"sid": 207385924378375,
+							"sid": 942212652544125,
 							"parameters": {
 								"object": "OrderPlaceholder",
 								"expression": "OrderPlaceholder.SlotId",
 								"order": "ascending"
 							}
-						},
-						{
-							"id": "compare-two-values",
-							"objectClass": "System",
-							"sid": 840141407216034,
-							"parameters": {
-								"first-value": "NextOrderIndex",
-								"comparison": 2,
-								"second-value": "OrderQueue.ArraySize(\"orders\")"
-							}
 						}
 					],
 					"actions": [
 						{
-							"id": "spawn-another-object",
-							"objectClass": "OrderPlaceholder",
-							"sid": 688580437907897,
-							"parameters": {
-								"object": "CustomerGraphic",
-								"layer": "\"Customers\"",
-								"image-point": "\"Customer\"",
-								"create-hierarchy": false,
-								"template-name": "\"\""
-							}
-						},
-						{
-							"id": "set-visible",
-							"objectClass": "CustomerGraphic",
-							"sid": 366949827620514,
-							"parameters": {
-								"visibility": "visible"
-							}
-						},
-						{
-							"id": "set-animation",
-							"objectClass": "CustomerGraphic",
-							"sid": 176462863548576,
-							"parameters": {
-								"animation": "OrderQueue.Get(\"orders.\" & NextOrderIndex & \".animation\")",
-								"from": "beginning"
-							}
-						},
-						{
-							"id": "set-instvar-value",
-							"objectClass": "CustomerGraphic",
-							"sid": 577690108557253,
-							"parameters": {
-								"instance-variable": "SlotId",
-								"value": "OrderPlaceholder.SlotId"
-							}
-						},
-						{
-							"id": "set-instvar-value",
-							"objectClass": "CustomerGraphic",
-							"sid": 841449005703623,
-							"parameters": {
-								"instance-variable": "QueueIndex",
-								"value": "NextOrderIndex"
-							}
-						},
-						{
-							"id": "spawn-another-object",
-							"objectClass": "CustomerGraphic",
-							"sid": 272986155089496,
-							"parameters": {
-								"object": "Order",
-								"layer": "\"Customers\"",
-								"image-point": "\"Order\"",
-								"create-hierarchy": false,
-								"template-name": "\"\""
-							}
-						},
-						{
-							"id": "add-child",
-							"objectClass": "CustomerGraphic",
-							"sid": 583937001197087,
-							"parameters": {
-								"child": "Order",
-								"transform-x": true,
-								"transform-y": true,
-								"transform-z-elevation": true,
-								"transform-w": true,
-								"transform-h": true,
-								"transform-d": true,
-								"transform-a": true,
-								"transform-o": false,
-								"transform-visibility": false,
-								"destroy-with-parent": true
-							}
-						},
-						{
-							"id": "set-instvar-value",
-							"objectClass": "Order",
-							"sid": 566014555879855,
-							"parameters": {
-								"instance-variable": "CustomerUid",
-								"value": "CustomerGraphic.UID"
-							}
-						},
-						{
-							"id": "set-instvar-value",
-							"objectClass": "Order",
-							"sid": 232875459942660,
-							"parameters": {
-								"instance-variable": "QueueIndex",
-								"value": "CustomerGraphic.QueueIndex"
-							}
-						},
-						{
-							"id": "set-visible",
-							"objectClass": "Order",
-							"sid": 467458098473408,
-							"parameters": {
-								"visibility": "visible"
-							}
-						},
-						{
-							"id": "add-to-eventvar",
-							"objectClass": "System",
-							"sid": 719850799211577,
-							"parameters": {
-								"variable": "NextOrderIndex",
-								"value": "1"
-							}
+							"callFunction": "SpawnCustomerInSlot",
+							"sid": 479464656278961,
+							"parameters": [
+								"OrderPlaceholder.SlotId"
+							]
 						}
 					],
-					"sid": 358476188729763,
+					"sid": 358476188729763
+				},
+				{
+					"functionName": "SpawnCustomerInSlot",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [
+						{
+							"name": "targetSlotId",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"sid": 593797499097689
+						}
+					],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 194464800874685,
 					"children": [
 						{
 							"eventType": "block",
 							"conditions": [
 								{
-									"id": "for-each",
-									"objectClass": "OrderQueue",
-									"sid": 132319891821383,
+									"id": "compare-instance-variable",
+									"objectClass": "OrderPlaceholder",
+									"sid": 280538408020153,
 									"parameters": {
-										"path": "\"orders.\" & Order.QueueIndex & \".positions\""
+										"instance-variable": "SlotId",
+										"comparison": 0,
+										"value": "targetSlotId"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 961205027930875,
+									"parameters": {
+										"first-value": "NextOrderIndex",
+										"comparison": 2,
+										"second-value": "OrderQueue.ArraySize(\"orders\")"
 									}
 								}
 							],
 							"actions": [
 								{
 									"id": "spawn-another-object",
-									"objectClass": "Order",
-									"sid": 853860108076085,
+									"objectClass": "OrderPlaceholder",
+									"sid": 132151430688459,
 									"parameters": {
-										"object": "TeddyBearIcon",
+										"object": "CustomerGraphic",
 										"layer": "\"Customers\"",
-										"image-point": "OrderQueue.ArraySize(\"orders.\" & Order.QueueIndex & \".positions\") = 1\n    ? \"IconCenter\"\n    : (OrderQueue.CurrentKey = \"0\" ? \"IconLeft\" : \"IconRight\")",
+										"image-point": "\"Customer\"",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-visible",
+									"objectClass": "CustomerGraphic",
+									"sid": 856582521271405,
+									"parameters": {
+										"visibility": "visible"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "CustomerGraphic",
+									"sid": 883111301489258,
+									"parameters": {
+										"animation": "OrderQueue.Get(\"orders.\" & NextOrderIndex & \".animation\")",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "CustomerGraphic",
+									"sid": 515122870501687,
+									"parameters": {
+										"instance-variable": "SlotId",
+										"value": "OrderPlaceholder.SlotId"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "CustomerGraphic",
+									"sid": 154190093765827,
+									"parameters": {
+										"instance-variable": "QueueIndex",
+										"value": "NextOrderIndex"
+									}
+								},
+								{
+									"id": "spawn-another-object",
+									"objectClass": "CustomerGraphic",
+									"sid": 493200239292250,
+									"parameters": {
+										"object": "Order",
+										"layer": "\"Customers\"",
+										"image-point": "\"Order\"",
 										"create-hierarchy": false,
 										"template-name": "\"\""
 									}
 								},
 								{
 									"id": "add-child",
-									"objectClass": "Order",
-									"sid": 382882491015463,
+									"objectClass": "CustomerGraphic",
+									"sid": 769997254766141,
 									"parameters": {
-										"child": "TeddyBearIcon",
+										"child": "Order",
 										"transform-x": true,
 										"transform-y": true,
 										"transform-z-elevation": true,
@@ -208,84 +173,73 @@
 								},
 								{
 									"id": "set-instvar-value",
-									"objectClass": "TeddyBearIcon",
-									"sid": 510063493011052,
+									"objectClass": "Order",
+									"sid": 544177982214964,
 									"parameters": {
-										"instance-variable": "PositionPath",
-										"value": "OrderQueue.Path"
+										"instance-variable": "CustomerUid",
+										"value": "CustomerGraphic.UID"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Order",
+									"sid": 935826853919968,
+									"parameters": {
+										"instance-variable": "QueueIndex",
+										"value": "CustomerGraphic.QueueIndex"
 									}
 								},
 								{
 									"id": "set-visible",
-									"objectClass": "TeddyBearIcon",
-									"sid": 329171131268046,
+									"objectClass": "Order",
+									"sid": 414590642955294,
 									"parameters": {
 										"visibility": "visible"
 									}
 								},
 								{
-									"id": "set-animation",
-									"objectClass": "TeddyBearIcon",
-									"sid": 204774379563996,
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 213786228607069,
 									"parameters": {
-										"animation": "OrderQueue.Get(\".color\")",
-										"from": "beginning"
-									}
-								},
-								{
-									"id": "set-instvar-value",
-									"objectClass": "TeddyBearIcon",
-									"sid": 701562957743843,
-									"parameters": {
-										"instance-variable": "Required",
-										"value": "OrderQueue.Get(\".required\")"
-									}
-								},
-								{
-									"id": "set-instvar-value",
-									"objectClass": "TeddyBearIcon",
-									"sid": 809907593715132,
-									"parameters": {
-										"instance-variable": "Delivered",
-										"value": "0"
+										"variable": "NextOrderIndex",
+										"value": "1"
 									}
 								}
 							],
-							"sid": 585923553976731,
+							"sid": 227259196084459,
 							"children": [
 								{
 									"eventType": "block",
 									"conditions": [
 										{
-											"id": "compare-instance-variable",
-											"objectClass": "TeddyBearIcon",
-											"sid": 509040097613181,
+											"id": "for-each",
+											"objectClass": "OrderQueue",
+											"sid": 469293791798110,
 											"parameters": {
-												"instance-variable": "Required",
-												"comparison": 4,
-												"value": "1"
+												"path": "\"orders.\" & Order.QueueIndex & \".positions\""
 											}
 										}
 									],
 									"actions": [
 										{
 											"id": "spawn-another-object",
-											"objectClass": "TeddyBearIcon",
-											"sid": 715487862743762,
+											"objectClass": "Order",
+											"sid": 660950271210061,
 											"parameters": {
-												"object": "OrderProgressText",
+												"object": "TeddyBearIcon",
 												"layer": "\"Customers\"",
-												"image-point": "\"Progress\"",
+												"image-point": "OrderQueue.ArraySize(\"orders.\" & Order.QueueIndex & \".positions\") = 1\n    ? \"IconCenter\"\n    : (OrderQueue.CurrentKey = \"0\" ? \"IconLeft\" : \"IconRight\")",
 												"create-hierarchy": false,
 												"template-name": "\"\""
 											}
 										},
 										{
 											"id": "add-child",
-											"objectClass": "TeddyBearIcon",
-											"sid": 907451647067487,
+											"objectClass": "Order",
+											"sid": 123798496501881,
 											"parameters": {
-												"child": "OrderProgressText",
+												"child": "TeddyBearIcon",
 												"transform-x": true,
 												"transform-y": true,
 												"transform-z-elevation": true,
@@ -299,40 +253,134 @@
 											}
 										},
 										{
-											"id": "set-text",
-											"objectClass": "OrderProgressText",
-											"sid": 513783814631526,
+											"id": "set-instvar-value",
+											"objectClass": "TeddyBearIcon",
+											"sid": 553746778680666,
 											"parameters": {
-												"text": "TeddyBearIcon.Delivered&\"/\"&TeddyBearIcon.Required"
+												"instance-variable": "PositionPath",
+												"value": "OrderQueue.Path"
 											}
 										},
 										{
-											"id": "set-font-size",
-											"objectClass": "OrderProgressText",
-											"sid": 804886756724987,
+											"id": "set-visible",
+											"objectClass": "TeddyBearIcon",
+											"sid": 372203188842805,
 											"parameters": {
-												"size-pt": "32"
+												"visibility": "visible"
 											}
 										},
 										{
-											"id": "set-font-color",
-											"objectClass": "OrderProgressText",
-											"sid": 937095816573476,
+											"id": "set-animation",
+											"objectClass": "TeddyBearIcon",
+											"sid": 961436580530664,
 											"parameters": {
-												"color": "rgbEx(78, 12, 56)"
+												"animation": "OrderQueue.Get(\".color\")",
+												"from": "beginning"
 											}
 										},
 										{
 											"id": "set-instvar-value",
 											"objectClass": "TeddyBearIcon",
-											"sid": 443440352564994,
+											"sid": 448004626322426,
 											"parameters": {
-												"instance-variable": "ProgressTextUid",
-												"value": "OrderProgressText.UID"
+												"instance-variable": "Required",
+												"value": "OrderQueue.Get(\".required\")"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "TeddyBearIcon",
+											"sid": 249944561073202,
+											"parameters": {
+												"instance-variable": "Delivered",
+												"value": "0"
 											}
 										}
 									],
-									"sid": 634011128625740
+									"sid": 887900655378055,
+									"children": [
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-instance-variable",
+													"objectClass": "TeddyBearIcon",
+													"sid": 185202856235320,
+													"parameters": {
+														"instance-variable": "Required",
+														"comparison": 4,
+														"value": "1"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "spawn-another-object",
+													"objectClass": "TeddyBearIcon",
+													"sid": 319949731594969,
+													"parameters": {
+														"object": "OrderProgressText",
+														"layer": "\"Customers\"",
+														"image-point": "\"Progress\"",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "add-child",
+													"objectClass": "TeddyBearIcon",
+													"sid": 881748321425676,
+													"parameters": {
+														"child": "OrderProgressText",
+														"transform-x": true,
+														"transform-y": true,
+														"transform-z-elevation": true,
+														"transform-w": true,
+														"transform-h": true,
+														"transform-d": true,
+														"transform-a": true,
+														"transform-o": false,
+														"transform-visibility": false,
+														"destroy-with-parent": true
+													}
+												},
+												{
+													"id": "set-text",
+													"objectClass": "OrderProgressText",
+													"sid": 294309595886251,
+													"parameters": {
+														"text": "TeddyBearIcon.Delivered&\"/\"&TeddyBearIcon.Required"
+													}
+												},
+												{
+													"id": "set-font-size",
+													"objectClass": "OrderProgressText",
+													"sid": 862958500955284,
+													"parameters": {
+														"size-pt": "32"
+													}
+												},
+												{
+													"id": "set-font-color",
+													"objectClass": "OrderProgressText",
+													"sid": 156495193557282,
+													"parameters": {
+														"color": "rgbEx(78, 12, 56)"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "TeddyBearIcon",
+													"sid": 194222051518386,
+													"parameters": {
+														"instance-variable": "ProgressTextUid",
+														"value": "OrderProgressText.UID"
+													}
+												}
+											],
+											"sid": 393348645643799
+										}
+									]
 								}
 							]
 						}
@@ -367,6 +415,131 @@
 						}
 					],
 					"sid": 880047318775242
+				},
+				{
+					"functionName": "RefreshCustomerQueue",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 306300043204395,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "NextSlotId",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 593102385397384
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "CustomerGraphic",
+									"sid": 962880664855353,
+									"parameters": {
+										"instance-variable": "SlotId",
+										"comparison": 5,
+										"value": "0"
+									}
+								},
+								{
+									"id": "for-each-ordered",
+									"objectClass": "System",
+									"sid": 575872546290502,
+									"parameters": {
+										"object": "CustomerGraphic",
+										"expression": "CustomerGraphic.QueueIndex",
+										"order": "ascending"
+									}
+								},
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "OrderPlaceholder",
+									"sid": 146201138373697,
+									"parameters": {
+										"instance-variable": "SlotId",
+										"comparison": 0,
+										"value": "NextSlotId"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "CustomerGraphic",
+									"sid": 656954427254363,
+									"parameters": {
+										"instance-variable": "SlotId",
+										"value": "NextSlotId"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "CustomerGraphic",
+									"sid": 779447936166872,
+									"parameters": {
+										"x": "OrderPlaceholder.ImagePointX(\"Customer\")",
+										"y": "OrderPlaceholder.ImagePointY(\"Customer\")"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 894044525229047,
+									"parameters": {
+										"variable": "NextSlotId",
+										"value": "1"
+									}
+								}
+							],
+							"sid": 285484708415345
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "OrderPlaceholder",
+									"sid": 443749662732134,
+									"parameters": {
+										"instance-variable": "SlotId",
+										"comparison": 5,
+										"value": "NextSlotId"
+									}
+								},
+								{
+									"id": "for-each-ordered",
+									"objectClass": "System",
+									"sid": 783500303729746,
+									"parameters": {
+										"object": "OrderPlaceholder",
+										"expression": "OrderPlaceholder.SlotId",
+										"order": "ascending"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "SpawnCustomerInSlot",
+									"sid": 560540140968776,
+									"parameters": [
+										"OrderPlaceholder.SlotId"
+									]
+								}
+							],
+							"sid": 481326050952711
+						}
+					]
 				}
 			],
 			"sid": 727732142041340
